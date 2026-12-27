@@ -19,7 +19,7 @@ jobs:
           root = pathlib.Path('app/src/main')
           act = root / 'java/javax/microedition/shell/MicroActivity.java'
           s = act.read_text()
-          s, a = re.subn(r'MidletThread\.pauseApp\(\);(\s*super\.onPause\(\);)', r'\1', s)
+          s, a = re.subn(r'MidletThread\.pauseApp\(\);', '', s)
           s, b = re.subn(r'(ContextHolder\.setCurrentActivity\(this\);)', r'\1\n\t\tKeepAliveService.start(this);', s, count=1)
           assert a == 1 and b == 1, 'Ma nguon goc da thay doi (MicroActivity)'
           act.write_text(s)
