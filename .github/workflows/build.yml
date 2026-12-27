@@ -97,7 +97,7 @@ jobs:
           print('Da sua xong')
           EOF
           python3 patch.py
-      - run: chmod +x gradlew && ./gradlew assembleEmulatorDebug
+      - run: chmod +x gradlew && ./gradlew assembleOpenDebug
       - uses: actions/upload-artifact@v4
         with:
           name: apk-treo-nen
